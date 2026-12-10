@@ -100,6 +100,30 @@ body{font-family:'Poppins',Arial,sans-serif;color:var(--ink);overflow-x:hidden;
 .burst{position:fixed;pointer-events:none;z-index:50;font-size:22px;animation:pop 1.4s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(40deg);opacity:0}}
 
+/* ---------- videos ---------- */
+.videos{display:none;margin:64px auto 0;max-width:760px}
+.videos.has{display:block}
+.v-eyebrow{font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--soft)}
+.v-title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,8vw,68px);color:var(--rose);line-height:1.1;margin:4px 0 22px}
+.stage{position:relative;border-radius:30px;padding:8px;background:linear-gradient(135deg,#f08aa8,#d9577f,#b66be0,#f08aa8);background-size:300% 300%;animation:bg 8s ease infinite;box-shadow:0 30px 70px -20px #9c355877}
+.stage::before{content:'';position:absolute;inset:-18px;border-radius:44px;background:radial-gradient(closest-side,#f08aa855,transparent);z-index:-1;filter:blur(20px)}
+.screen{position:relative;border-radius:23px;overflow:hidden;background:#2a1520;aspect-ratio:16/9}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#2a1520}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,rgba(60,20,40,.15),rgba(60,20,40,.55));transition:opacity .4s}
+.cover.hide{opacity:0;pointer-events:none}
+.big-play{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:28px;padding-left:6px;color:var(--rose);background:rgba(255,255,255,.92);
+  box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:ring 2s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.cover-cap{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;text-shadow:0 4px 16px rgba(0,0,0,.35)}
+.v-cap{margin-top:16px;font-size:14px;color:#8a6472;font-weight:300;min-height:1.4em}
+.v-list{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.v-list button{position:relative;width:128px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:3px solid transparent;cursor:pointer;padding:0;
+  background:#f6d3df center/cover;box-shadow:0 8px 20px #d9577f22;transition:all .25s}
+.v-list button span{position:absolute;inset:auto 0 0 0;padding:14px 8px 6px;font:500 11px 'Poppins',sans-serif;color:#fff;background:linear-gradient(transparent,rgba(60,20,40,.7))}
+.v-list button.act{border-color:var(--rose);transform:translateY(-4px);box-shadow:0 12px 26px #d9577f55}
+.v-list button:hover{transform:translateY(-4px)}
+
 @media(max-width:600px){
   .wrap{padding-top:40px}.note{padding:24px 22px}
   .show{height:300px}.slide{border-radius:26px}
@@ -138,6 +162,16 @@ body{font-family:'Poppins',Arial,sans-serif;color:var(--ink);overflow-x:hidden;
   <div class="hint">Tap a slide to pause · swipe or use arrows to move</div>
 
   <div class="strip" id="strip"></div>
+
+  <section class="videos" id="videos">
+    <div class="v-eyebrow">a few moments for you</div>
+    <h2 class="v-title">Just for You, Maraym</h2>
+    <div class="stage"><div class="screen" id="screen">
+      <div class="cover" id="cover"><div class="big-play">▶</div><div class="cover-cap" id="coverCap">press play ♡</div></div>
+    </div></div>
+    <div class="v-cap" id="vCap"></div>
+    <div class="v-list" id="vList"></div>
+  </section>
 
   <div class="closing">
     <h2>Forgive me?</h2>
@@ -229,6 +263,45 @@ for(let i=0;i<22;i++){
   h.style.animationDelay=(-Math.random()*14)+'s';
   document.body.appendChild(h);
 }
+
+// ---------- videos ----------
+// Add videos here. Local file:  {src:'videos/clip1.mp4', title:'...', poster:'videos/clip1.jpg'}
+// YouTube:                      {youtube:'VIDEO_ID', title:'...'}
+const videos=[
+];
+(function(){
+  if(!videos.length)return;
+  const box=document.getElementById('videos'),screen=document.getElementById('screen'),cover=document.getElementById('cover'),
+        cap=document.getElementById('vCap'),list=document.getElementById('vList'),coverCap=document.getElementById('coverCap');
+  box.classList.add('has');
+  let cur=0;
+  function load(i,autoplay){
+    cur=i;screen.querySelectorAll('video,iframe').forEach(el=>el.remove());
+    const v=videos[i];cap.textContent=v.title||'';coverCap.textContent=v.title||'press play ♡';
+    [...list.children].forEach((b,j)=>b.classList.toggle('act',j===i));
+    if(v.youtube){
+      if(!autoplay){cover.classList.remove('hide');cover.style.background=`linear-gradient(180deg,rgba(60,20,40,.15),rgba(60,20,40,.55)),url(https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg) center/cover`;return}
+      const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+      f.src=`https://www.youtube-nocookie.com/embed/${v.youtube}?autoplay=1&rel=0&modestbranding=1`;screen.prepend(f);cover.classList.add('hide');
+    }else{
+      const el=document.createElement('video');el.src=v.src;el.playsInline=true;el.preload='metadata';if(v.poster)el.poster=v.poster;
+      screen.prepend(el);cover.style.background='';
+      el.onplay=()=>{cover.classList.add('hide');if(playing)toggle()};
+      el.onended=()=>{if(cur<videos.length-1)load(cur+1,true);else cover.classList.remove('hide')};
+      el.onclick=()=>{el.paused?el.play():el.pause()};
+      if(autoplay){el.controls=true;el.play().catch(()=>{})}else cover.classList.remove('hide');
+    }
+  }
+  cover.onclick=()=>{const v=screen.querySelector('video');if(v){v.controls=true;v.play()}else load(cur,true)};
+  videos.forEach((v,i)=>{
+    const b=document.createElement('button');b.innerHTML='<span></span>';b.querySelector('span').textContent=v.title||('Video '+(i+1));
+    const thumb=v.youtube?`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`:v.poster;
+    if(thumb)b.style.backgroundImage=`url(${thumb})`;
+    b.onclick=()=>load(i,true);list.appendChild(b);
+  });
+  if(videos.length<2)list.style.display='none';
+  load(0,false);
+})();
 
 // forgive button burst
 document.getElementById('forgive').onclick=function(e){
