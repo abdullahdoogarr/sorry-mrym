@@ -123,6 +123,10 @@ body{font-family:'Poppins',Arial,sans-serif;color:var(--ink);overflow-x:hidden;
 .v-list button span{position:absolute;inset:auto 0 0 0;padding:14px 8px 6px;font:500 11px 'Poppins',sans-serif;color:#fff;background:linear-gradient(transparent,rgba(60,20,40,.7))}
 .v-list button.act{border-color:var(--rose);transform:translateY(-4px);box-shadow:0 12px 26px #d9577f55}
 .v-list button:hover{transform:translateY(-4px)}
+.stage.portrait{max-width:360px;margin:0 auto}
+.stage.portrait .screen{aspect-ratio:9/16}
+.stage.portrait .screen video{object-fit:cover}
+.v-list.portrait button{width:92px;aspect-ratio:9/14}.v-list.portrait button span{display:none}
 
 @media(max-width:600px){
   .wrap{padding-top:40px}.note{padding:24px 22px}
@@ -268,6 +272,8 @@ for(let i=0;i<22;i++){
 // Add videos here. Local file:  {src:'videos/clip1.mp4', title:'...', poster:'videos/clip1.jpg'}
 // YouTube:                      {youtube:'VIDEO_ID', title:'...'}
 const videos=[
+  {src:'videos/maraym-1.mp4',poster:'videos/maraym-1.jpg',title:'My favourite face ♡',portrait:true},
+  {src:'videos/maraym-2.mp4',poster:'videos/maraym-2.jpg',title:'That cute little pout ♡',portrait:true}
 ];
 (function(){
   if(!videos.length)return;
@@ -277,7 +283,7 @@ const videos=[
   let cur=0;
   function load(i,autoplay){
     cur=i;screen.querySelectorAll('video,iframe').forEach(el=>el.remove());
-    const v=videos[i];cap.textContent=v.title||'';coverCap.textContent=v.title||'press play ♡';
+    const v=videos[i];screen.parentNode.classList.toggle('portrait',!!v.portrait);cap.textContent=v.title||'';coverCap.textContent=v.title||'press play ♡';
     [...list.children].forEach((b,j)=>b.classList.toggle('act',j===i));
     if(v.youtube){
       if(!autoplay){cover.classList.remove('hide');cover.style.background=`linear-gradient(180deg,rgba(60,20,40,.15),rgba(60,20,40,.55)),url(https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg) center/cover`;return}
@@ -287,7 +293,7 @@ const videos=[
       const el=document.createElement('video');el.src=v.src;el.playsInline=true;el.preload='metadata';if(v.poster)el.poster=v.poster;
       screen.prepend(el);cover.style.background='';
       el.onplay=()=>{cover.classList.add('hide');if(playing)toggle()};
-      el.onended=()=>{if(cur<videos.length-1)load(cur+1,true);else cover.classList.remove('hide')};
+      el.onended=()=>load((cur+1)%videos.length,true);
       el.onclick=()=>{el.paused?el.play():el.pause()};
       if(autoplay){el.controls=true;el.play().catch(()=>{})}else cover.classList.remove('hide');
     }
@@ -300,6 +306,7 @@ const videos=[
     b.onclick=()=>load(i,true);list.appendChild(b);
   });
   if(videos.length<2)list.style.display='none';
+  if(videos.every(v=>v.portrait))list.classList.add('portrait');
   load(0,false);
 })();
 
