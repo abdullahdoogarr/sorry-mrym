@@ -1,31 +1,249 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff4f6"><title>Sorry Fizzz ♡</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#563b45;background:radial-gradient(circle at top,#fff 0,#fff5f7 45%,#ffe8ef 100%);overflow-x:hidden}.wrap{max-width:960px;margin:auto;padding:54px 22px 70px;text-align:center}.heart{font-size:30px;color:#e77b9a;animation:pulse 1.8s infinite}.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#bb7a8d;margin:18px 0}.hero{font-size:clamp(48px,9vw,88px);font-weight:normal;line-height:1;margin:12px 0;color:#a84e6c}.hero span{font-style:italic;color:#df7898}.sub{font:16px/1.8 Arial,sans-serif;color:#866b75;max-width:570px;margin:20px auto 30px}.note{background:#fff9fa;border:1px solid #f5d6df;border-radius:22px;padding:24px 28px;max-width:650px;margin:0 auto 38px;box-shadow:0 12px 35px #d98ca51a;font:16px/1.8 Arial,sans-serif}.note strong{color:#bd5e7b}.auto-card{max-width:650px;margin:0 auto 30px;padding:28px 24px 22px;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#fff1f5 100%);border:1px solid #f1cbd7;box-shadow:0 14px 38px #d98ca51c}.auto-label{font:600 10px Arial,sans-serif;letter-spacing:3px;color:#c17b91}.auto-phrase{font-size:clamp(28px,5vw,44px);color:#a84e6c;margin:20px 0 8px;min-height:1.25em;animation:fadePhrase .55s ease}.auto-language{font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9d7785}.auto-progress{height:3px;background:#f7dce5;border-radius:5px;margin:22px 0 10px;overflow:hidden}.auto-progress span{display:block;height:100%;width:0;background:#d77c99;transition:width .35s}.auto-counter{font:11px Arial,sans-serif;color:#b17e8e}.auto-caption{font:12px Arial,sans-serif;color:#b17e8e;margin:12px 0 0}@keyframes fadePhrase{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.search{width:min(100%,480px);padding:15px 20px;border:1px solid #edc5d1;border-radius:30px;background:#fff;outline:none;font-size:15px;color:#654653;box-shadow:0 6px 20px #d98ca51a}.search:focus{border-color:#d77c99}.count{font:12px Arial,sans-serif;color:#a77d8a;letter-spacing:1px;margin:18px 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;text-align:left}.item{background:#fff;border:1px solid #f5dce3;border-radius:14px;padding:14px 15px;min-height:88px;box-shadow:0 4px 15px #b45e7610;display:flex;flex-direction:column;justify-content:space-between}.lang{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:#c17b91}.phrase{font-size:17px;color:#704958;margin:8px 0}.copy{align-self:flex-end;border:0;background:#fff0f4;color:#b65e7c;border-radius:20px;padding:6px 12px;font:11px Arial,sans-serif;cursor:pointer}.copy:hover{background:#f9dce5}.footer{margin-top:42px;color:#b17e8e;font:12px Arial,sans-serif;letter-spacing:1px}.float{position:fixed;bottom:-30px;color:#e9a0b5;opacity:.55;pointer-events:none;animation:rise 9s linear infinite}@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.18)}}@media(max-width:500px){.wrap{padding-top:38px}.note{padding:20px}.grid{grid-template-columns:1fr 1fr}.phrase{font-size:15px}}@media(max-width:360px){.grid{grid-template-columns:1fr}}
-</style></head><body><div class="wrap"><div class="heart">♥</div><div class="eyebrow">a little message from my heart</div><h1 class="hero">Sorry <span>Fizzz.</span></h1><p class="sub">Some words are small, but they carry a lot of meaning. So here is one little word, in 100 different ways.</p><div class="note">I’m genuinely sorry, Fizzz. I never wanted to upset you or make you feel bad. You matter to me, and I hope these 100 little apologies can bring a tiny smile to your face. <strong>I'm sorry. ♡</strong></div><section class="auto-card" aria-live="polite">
-  <div class="auto-label">100 LANGUAGES. ONE MESSAGE.</div>
-  <div class="auto-phrase" id="autoPhrase">I’m sorry</div>
-  <div class="auto-language" id="autoLanguage">English</div>
-  <div class="auto-progress"><span id="autoProgress"></span></div>
-  <div class="auto-counter" id="autoCounter">1 / 100</div>
-  <p class="auto-caption">Watch the apology travel around the world ♡</p>
-</section>
-<input class="search" id="search" type="search" placeholder="Find a language or apology…" aria-label="Search apologies"><div class="count" id="count">100 WAYS TO SAY I'M SORRY</div><div class="grid" id="grid"></div><div class="footer">MADE WITH A LITTLE LOVE & A LOT OF SORRY ♡</div></div><script>
-const apologies=[
-['English','I’m sorry'],['Spanish','Lo siento'],['French','Je suis désolé(e)'],['German','Es tut mir leid'],['Italian','Mi dispiace'],['Portuguese','Sinto muito'],['Dutch','Het spijt me'],['Afrikaans','Ek is jammer'],['Swedish','Förlåt'],['Norwegian','Unnskyld'],['Danish','Undskyld'],['Finnish','Olen pahoillani'],['Icelandic','Fyrirgefðu'],['Irish','Tá brón orm'],['Welsh','Mae’n ddrwg gen i'],['Scottish Gaelic','Tha mi duilich'],['Polish','Przepraszam'],['Czech','Omlouvám se'],['Slovak','Prepáč'],['Hungarian','Sajnálom'],['Romanian','Îmi pare rău'],['Bulgarian','Съжалявам'],['Greek','Συγγνώμη'],['Russian','Извини'],['Ukrainian','Вибач'],['Belarusian','Прабач'],['Serbian','Извини'],['Croatian','Žao mi je'],['Bosnian','Žao mi je'],['Slovenian','Oprosti'],['Macedonian','Извини'],['Albanian','Më fal'],['Turkish','Özür dilerim'],['Azerbaijani','Bağışla'],['Georgian','ბოდიში'],['Armenian','Կներես'],['Arabic','أنا آسف'],['Persian','متأسفم'],['Urdu','مجھے معاف کر دو'],['Hindi','मुझे माफ़ कर दो'],['Bengali','আমি দুঃখিত'],['Punjabi','ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ'],['Gujarati','મને માફ કરજો'],['Marathi','मला माफ करा'],['Nepali','माफ गर्नुहोस्'],['Sinhala','මට සමාවෙන්න'],['Tamil','மன்னிக்கவும்'],['Telugu','క్షమించండి'],['Kannada','ಕ್ಷಮಿಸಿ'],['Malayalam','ക്ഷമിക്കണം'],['Chinese (Mandarin)','对不起'],['Cantonese','對唔住'],['Japanese','ごめんなさい'],['Korean','미안해요'],['Thai','ขอโทษ'],['Lao','ຂໍໂທດ'],['Khmer','សុំទោស'],['Vietnamese','Xin lỗi'],['Indonesian','Maaf'],['Malay','Saya minta maaf'],['Filipino','Pasensya na'],['Javanese','Nyuwun pangapunten'],['Burmese','တောင်းပန်ပါတယ်'],['Mongolian','Уучлаарай'],['Kazakh','Кешіріңіз'],['Uzbek','Kechirasiz'],['Kyrgyz','Кечиресиз'],['Tajik','Бубахшед'],['Hebrew','אני מצטער/ת'],['Yiddish','עס טוט מיר לייד'],['Latin','Me paenitet'],['Esperanto','Mi pardonpetas'],['Haitian Creole','Mwen regrèt'],['Swahili','Samahani'],['Zulu','Ngiyaxolisa'],['Xhosa','Ndicela uxolo'],['Yoruba','E ma binu'],['Igbo','Ndo'],['Hausa','Yi hakuri'],['Amharic','ይቅርታ'],['Somali','Waan ka xumahay'],['Malagasy','Miala tsiny'],['Shona','Ndine urombo'],['Sesotho','Ke kopa tshwarelo'],['Setswana','Ke kopa maitshwarelo'],['Kinyarwanda','Mbabarira'],['Lingala','Bolimbisi'],['Wolof','Baal ma'],['Quechua','Pampachaway'],['Guarani','Che disculpa'],['Hawaiian','E kala mai'],['Maori','Aroha mai'],['Samoan',"Fa'amalie atu"],['Tongan','Fakamolemole'],['Fijian','Vosoti au'],['Basque','Barkatu'],['Catalan','Ho sento'],['Galician','Síntoo'],['Luxembourgish','Et deet mir leed'],['Maltese','Jiddispjaċini'],['Estonian','Vabandust']
-];
-const grid=document.getElementById('grid'),search=document.getElementById('search'),count=document.getElementById('count');function render(){const q=search.value.trim().toLowerCase();const filtered=apologies.filter(([l,p])=>(l+' '+p).toLowerCase().includes(q));count.textContent=filtered.length+' OF 100 APOLOGIES';grid.innerHTML=filtered.map(([lang,phrase])=>'<article class="item"><div><div class="lang">'+lang+'</div><div class="phrase">'+phrase+'</div></div><button class="copy" type="button" data-copy="'+encodeURIComponent(phrase)+'">Copy ♡</button></article>').join('')||'<p>No match found — try another language.</p>';grid.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const phrase=decodeURIComponent(btn.dataset.copy);try{await navigator.clipboard.writeText(phrase);btn.textContent='Copied ♡'}catch{btn.textContent=phrase}}))}search.addEventListener('input',render);render();
-let autoIndex=0;
-function showAutoPhrase(){
-  const [language,phrase]=apologies[autoIndex];
-  const phraseEl=document.getElementById('autoPhrase');
-  phraseEl.style.animation='none'; void phraseEl.offsetWidth; phraseEl.style.animation='';
-  phraseEl.textContent=phrase;
-  document.getElementById('autoLanguage').textContent=language;
-  document.getElementById('autoCounter').textContent=(autoIndex+1)+' / '+apologies.length;
-  document.getElementById('autoProgress').style.width=((autoIndex+1)/apologies.length*100)+'%';
-  autoIndex=(autoIndex+1)%apologies.length;
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe4ec">
+<title>Sorry Maraym ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#d9577f;--deep:#9c3558;--blush:#ffd6e2;--ink:#5a3442;--soft:#a87a89}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(120deg,#fff0f5,#ffe1ea,#fdf0ff,#ffe9e1,#fff0f5);background-size:400% 400%;animation:bg 18s ease infinite}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* soft glowing blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#ffb3c8;top:-120px;left:-120px}
+.b2{width:380px;height:380px;background:#e9c6ff;bottom:-120px;right:-100px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:#ffd8b8;top:45%;left:60%;animation-delay:-11s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+
+.wrap{position:relative;z-index:2;max-width:980px;margin:auto;padding:56px 20px 60px;text-align:center}
+
+/* hero */
+.heart{display:inline-block;font-size:34px;color:var(--rose);animation:beat 1.3s ease-in-out infinite;filter:drop-shadow(0 6px 14px #e0577f55)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--soft);margin:16px 0 6px}
+.hero{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(40px,7vw,70px);color:var(--deep);line-height:1.05}
+.name{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(70px,15vw,150px);line-height:1;margin-top:4px;
+  background:linear-gradient(90deg,#d9577f,#f08aa8,#b66be0,#f08aa8,#d9577f);background-size:300% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;
+  filter:drop-shadow(0 8px 20px #d9577f30)}
+@keyframes shine{to{background-position:300% center}}
+.sub{font-size:15.5px;line-height:1.85;color:#8a6472;max-width:560px;margin:18px auto 30px;font-weight:300}
+
+.note{position:relative;max-width:640px;margin:0 auto 46px;padding:28px 32px;border-radius:26px;
+  background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 50px #d9577f1f;font-size:15.5px;line-height:1.9;font-weight:300}
+.note::before{content:'“';position:absolute;top:-28px;left:22px;font-family:'Playfair Display',serif;font-size:90px;color:#f2a3bb;line-height:1}
+.note strong{font-weight:600;color:var(--rose)}
+
+/* ---------- slideshow ---------- */
+.show{position:relative;max-width:720px;margin:0 auto 18px;height:360px;perspective:1400px;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px;
+  color:#fff;overflow:hidden;opacity:0;transform:translateX(70px) rotateY(-14deg) scale(.92);filter:blur(6px);
+  transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),filter .45s ease;box-shadow:0 30px 60px -18px #9c355866}
+.slide.on{opacity:1;transform:none;filter:none;z-index:2}
+.slide.off{opacity:0;transform:translateX(-70px) rotateY(14deg) scale(.92);filter:blur(6px)}
+.slide::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 22%,rgba(255,255,255,.35) 0 2px,transparent 3px),
+  radial-gradient(circle at 78% 30%,rgba(255,255,255,.3) 0 2px,transparent 3px),
+  radial-gradient(circle at 60% 80%,rgba(255,255,255,.25) 0 2px,transparent 3px),
+  radial-gradient(circle at 30% 70%,rgba(255,255,255,.3) 0 1.5px,transparent 2.5px),
+  radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.slide::after{content:'♥';position:absolute;right:-30px;bottom:-70px;font-size:260px;color:rgba(255,255,255,.12);transform:rotate(-15deg);pointer-events:none}
+.s-num{position:absolute;top:22px;left:26px;font-size:12px;font-weight:500;letter-spacing:2px;opacity:.85}
+.s-tag{position:absolute;top:20px;right:24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:6px 12px;border-radius:30px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.s-phrase{position:relative;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(32px,6.4vw,62px);line-height:1.15;text-shadow:0 6px 24px rgba(0,0,0,.15);max-width:95%;word-wrap:break-word}
+.s-lang{position:relative;margin-top:16px;font-size:12px;font-weight:500;letter-spacing:4px;text-transform:uppercase;opacity:.92}
+.s-lang::before,.s-lang::after{content:'';display:inline-block;width:26px;height:1px;background:rgba(255,255,255,.7);vertical-align:middle;margin:0 12px}
+.s-for{position:relative;margin-top:14px;font-family:'Great Vibes',cursive;font-size:30px;opacity:.95}
+
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(8px);color:var(--deep);font-size:20px;box-shadow:0 8px 22px #9c355833;transition:transform .2s,background .2s}
+.nav:hover{transform:translateY(-50%) scale(1.1);background:#fff}
+.prev{left:-20px}.next{right:-20px}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;max-width:720px;margin:20px auto 0}
+.bar{flex:1;height:5px;border-radius:9px;background:rgba(217,87,127,.15);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f08aa8,#d9577f,#b66be0);transition:width .3s ease}
+.count{font-size:12px;font-weight:500;color:var(--soft);min-width:64px;letter-spacing:1px}
+.play{border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f08aa8,#d9577f);color:#fff;font-size:13px;box-shadow:0 6px 16px #d9577f55}
+.speed{display:flex;gap:6px}
+.speed button{border:1px solid #f2bfcf;background:rgba(255,255,255,.7);color:var(--deep);font:500 11px 'Poppins',sans-serif;padding:6px 11px;border-radius:20px;cursor:pointer}
+.speed button.act{background:var(--rose);border-color:var(--rose);color:#fff}
+.hint{font-size:12px;color:var(--soft);margin-top:12px;font-weight:300}
+
+/* thumbnails strip */
+.strip{display:flex;gap:8px;overflow-x:auto;max-width:720px;margin:26px auto 0;padding:6px 4px 14px;scroll-behavior:smooth;scrollbar-width:thin}
+.strip button{flex:0 0 auto;border:0;cursor:pointer;padding:8px 14px;border-radius:16px;font:400 12px 'Poppins',sans-serif;color:var(--deep);
+  background:rgba(255,255,255,.65);box-shadow:0 4px 12px #d9577f14;transition:all .25s;white-space:nowrap}
+.strip button.act{color:#fff;background:linear-gradient(135deg,#f08aa8,#d9577f);transform:translateY(-3px);box-shadow:0 8px 18px #d9577f44}
+
+.closing{margin:54px auto 0;max-width:560px}
+.closing h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(44px,8vw,64px);color:var(--rose)}
+.closing p{font-size:15px;line-height:1.8;color:#8a6472;font-weight:300;margin-top:6px}
+.forgive{margin-top:24px;border:0;cursor:pointer;padding:15px 34px;border-radius:40px;font:500 15px 'Poppins',sans-serif;color:#fff;
+  background:linear-gradient(135deg,#f08aa8,#d9577f 60%,#b66be0);box-shadow:0 14px 30px #d9577f55;animation:glow 2.2s ease-in-out infinite}
+.forgive:hover{transform:scale(1.05)}
+@keyframes glow{50%{box-shadow:0 14px 40px #d9577f99}}
+.thanks{display:none;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--deep);margin-top:20px}
+.footer{margin-top:50px;color:var(--soft);font-size:11px;letter-spacing:3px}
+
+.float{position:fixed;bottom:-40px;pointer-events:none;z-index:1;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.75}100%{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:22px;animation:pop 1.4s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(40deg);opacity:0}}
+
+@media(max-width:600px){
+  .wrap{padding-top:40px}.note{padding:24px 22px}
+  .show{height:300px}.slide{border-radius:26px}
+  .prev{left:6px}.next{right:6px}.nav{width:38px;height:38px;font-size:16px;top:auto;bottom:14px;transform:none}.nav:hover{transform:scale(1.1)}
+  .controls{flex-wrap:wrap}.bar{flex-basis:100%;order:-1}
 }
-showAutoPhrase();
-setInterval(showAutoPhrase,2500);for(let i=0;i<12;i++){const h=document.createElement('span');h.className='float';h.textContent='♥';h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(h)}
-</script></body></html>
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="wrap">
+  <div class="heart">♥</div>
+  <div class="eyebrow">a little message from my heart</div>
+  <h1 class="hero">I'm so sorry, <span class="name">Maraym</span></h1>
+  <p class="sub">Some words are small, but they carry a lot of meaning. So here is one little word, in 100 different ways — just for you.</p>
+
+  <div class="note">I'm genuinely sorry, Maraym. I never wanted to upset you or make you feel bad. You matter to me more than words can say, and I hope these 100 little apologies bring a tiny smile back to your face. <strong>I'm sorry. ♡</strong></div>
+
+  <section class="show" id="show" aria-live="polite">
+    <button class="nav prev" id="prev" aria-label="Previous">‹</button>
+    <button class="nav next" id="next" aria-label="Next">›</button>
+  </section>
+
+  <div class="controls">
+    <button class="play" id="play" aria-label="Pause">❚❚</button>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="count" id="count">1 / 100</div>
+    <div class="speed" id="speed">
+      <button data-ms="1800">Slow</button>
+      <button data-ms="1200" class="act">Fast</button>
+      <button data-ms="700">Faster</button>
+    </div>
+  </div>
+  <div class="hint">Tap a slide to pause · swipe or use arrows to move</div>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="closing">
+    <h2>Forgive me?</h2>
+    <p>No matter the language, it all means the same thing — I care about you, and I'm truly sorry.</p>
+    <button class="forgive" id="forgive">Yes, I forgive you ♡</button>
+    <div class="thanks" id="thanks">Thank you, Maraym. You mean the world to me ♡</div>
+  </div>
+
+  <div class="footer">MADE WITH A LITTLE LOVE &amp; A LOT OF SORRY ♡</div>
+</div>
+
+<script>
+const apologies=[
+['English','I’m sorry'],['Spanish','Lo siento'],['French','Je suis désolé(e)'],['German','Es tut mir leid'],['Italian','Mi dispiace'],['Portuguese','Sinto muito'],['Dutch','Het spijt me'],['Afrikaans','Ek is jammer'],['Swedish','Förlåt'],['Norwegian','Unnskyld'],['Danish','Undskyld'],['Finnish','Olen pahoillani'],['Icelandic','Fyrirgefðu'],['Irish','Tá brón orm'],['Welsh','Mae’n ddrwg gen i'],['Scottish Gaelic','Tha mi duilich'],['Polish','Przepraszam'],['Czech','Omlouvám se'],['Slovak','Prepáč'],['Hungarian','Sajnálom'],['Romanian','Îmi pare rău'],['Bulgarian','Съжалявам'],['Greek','Συγγνώμη'],['Russian','Извини'],['Ukrainian','Вибач'],['Belarusian','Прабач'],['Serbian','Извини'],['Croatian','Žao mi je'],['Slovenian','Oprosti'],['Macedonian','Извини'],['Albanian','Më fal'],['Turkish','Özür dilerim'],['Azerbaijani','Bağışla'],['Georgian','ბოდიში'],['Armenian','Կներես'],['Arabic','أنا آسف'],['Persian','متأسفم'],['Urdu','مجھے معاف کر دو'],['Hindi','मुझे माफ़ कर दो'],['Bengali','আমি দুঃখিত'],['Punjabi','ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ'],['Gujarati','મને માફ કરજો'],['Marathi','मला माफ करा'],['Nepali','माफ गर्नुहोस्'],['Sinhala','මට සමාවෙන්න'],['Tamil','மன்னிக்கவும்'],['Telugu','క్షమించండి'],['Kannada','ಕ್ಷಮಿಸಿ'],['Malayalam','ക്ഷമിക്കണം'],['Chinese (Mandarin)','对不起'],['Cantonese','對唔住'],['Japanese','ごめんなさい'],['Korean','미안해요'],['Thai','ขอโทษ'],['Lao','ຂໍໂທດ'],['Khmer','សុំទោស'],['Vietnamese','Xin lỗi'],['Indonesian','Maaf'],['Malay','Saya minta maaf'],['Filipino','Pasensya na'],['Javanese','Nyuwun pangapunten'],['Burmese','တောင်းပန်ပါတယ်'],['Mongolian','Уучлаарай'],['Kazakh','Кешіріңіз'],['Uzbek','Kechirasiz'],['Kyrgyz','Кечиресиз'],['Tajik','Бубахшед'],['Hebrew','אני מצטער/ת'],['Yiddish','עס טוט מיר לייד'],['Latin','Me paenitet'],['Esperanto','Mi pardonpetas'],['Haitian Creole','Mwen regrèt'],['Swahili','Samahani'],['Zulu','Ngiyaxolisa'],['Xhosa','Ndicela uxolo'],['Yoruba','E ma binu'],['Igbo','Ndo'],['Hausa','Yi hakuri'],['Amharic','ይቅርታ'],['Somali','Waan ka xumahay'],['Malagasy','Miala tsiny'],['Shona','Ndine urombo'],['Sesotho','Ke kopa tshwarelo'],['Setswana','Ke kopa maitshwarelo'],['Kinyarwanda','Mbabarira'],['Lingala','Bolimbisi'],['Wolof','Baal ma'],['Quechua','Pampachaway'],['Guarani','Che disculpa'],['Hawaiian','E kala mai'],['Maori','Aroha mai'],['Samoan',"Fa'amalie atu"],['Tongan','Fakamolemole'],['Fijian','Vosoti au'],['Basque','Barkatu'],['Catalan','Ho sento'],['Galician','Síntoo'],['Luxembourgish','Et deet mir leed'],['Maltese','Jiddispjaċini'],['Estonian','Vabandust']
+];
+const palettes=[
+ ['#ff9a9e','#f6416c'],['#f093fb','#f5576c'],['#fbc2eb','#a18cd1'],['#ff758c','#ff7eb3'],['#ffb199','#ff0844'],
+ ['#a18cd1','#fbc2eb'],['#f77062','#fe5196'],['#e0c3fc','#8ec5fc'],['#fa709a','#fee140'],['#ff9a8b','#ff6a88'],
+ ['#c471f5','#fa71cd'],['#f8a5c2','#e15f87'],['#b06ab3','#f6a8c9'],['#ff6e7f','#bfe9ff']
+];
+const show=document.getElementById('show'),strip=document.getElementById('strip'),bar=document.getElementById('bar'),
+      count=document.getElementById('count'),playBtn=document.getElementById('play');
+const N=apologies.length;
+
+// build slides + strip
+const slides=apologies.map(([lang,phrase],i)=>{
+  const [a,b]=palettes[i%palettes.length];
+  const s=document.createElement('div');
+  s.className='slide';
+  s.style.background=`linear-gradient(135deg,${a},${b})`;
+  s.innerHTML=`<div class="s-num">${String(i+1).padStart(3,'0')}</div>
+    <div class="s-phrase"></div><div class="s-lang">${lang}</div><div class="s-for">for Maraym ♡</div>`;
+  s.querySelector('.s-phrase').textContent=phrase;
+  show.appendChild(s);
+  const t=document.createElement('button');
+  t.textContent=lang;t.onclick=()=>{go(i);restart()};
+  strip.appendChild(t);
+  return s;
+});
+const thumbs=[...strip.children];
+
+let idx=-1,ms=1200,timer=null,playing=true;
+function go(n){
+  n=(n+N)%N;
+  if(idx>=0){slides[idx].classList.remove('on');slides[idx].classList.add('off');const old=slides[idx];setTimeout(()=>old.classList.remove('off'),550);thumbs[idx].classList.remove('act')}
+  idx=n;
+  slides[idx].classList.remove('off');slides[idx].classList.add('on');
+  thumbs[idx].classList.add('act');
+  strip.scrollLeft=thumbs[idx].offsetLeft-strip.clientWidth/2+thumbs[idx].offsetWidth/2;
+  count.textContent=(idx+1)+' / '+N;
+  bar.style.width=((idx+1)/N*100)+'%';
+}
+function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>go(idx+1),ms)}
+function toggle(){playing=!playing;playBtn.textContent=playing?'❚❚':'▶';playBtn.setAttribute('aria-label',playing?'Pause':'Play');restart()}
+
+document.getElementById('next').onclick=e=>{e.stopPropagation();go(idx+1);restart()};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();go(idx-1);restart()};
+playBtn.onclick=toggle;
+show.addEventListener('click',toggle);
+document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#speed button').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');ms=+b.dataset.ms;restart();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){go(idx+1);restart()}
+  else if(e.key==='ArrowLeft'){go(idx-1);restart()}
+  else if(e.key===' '){e.preventDefault();toggle()}
+});
+// swipe
+let sx=null;
+show.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+show.addEventListener('touchend',e=>{
+  if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>40){go(idx+(dx<0?1:-1));restart()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else restart()});
+
+go(0);restart();
+
+// floating hearts & petals
+const sym=['♥','♡','❀','✿','♥','✦'],cols=['#f08aa8','#d9577f','#e9a0c8','#c99be8','#ffb3c8'];
+for(let i=0;i<22;i++){
+  const h=document.createElement('span');h.className='float';
+  h.textContent=sym[i%sym.length];
+  h.style.left=Math.random()*100+'%';
+  h.style.color=cols[i%cols.length];
+  h.style.fontSize=(12+Math.random()*22)+'px';
+  h.style.animationDuration=(8+Math.random()*8)+'s';
+  h.style.animationDelay=(-Math.random()*14)+'s';
+  document.body.appendChild(h);
+}
+
+// forgive button burst
+document.getElementById('forgive').onclick=function(e){
+  const r=this.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<40;i++){
+    const p=document.createElement('span');p.className='burst';
+    p.textContent=sym[i%sym.length];p.style.color=cols[i%cols.length];
+    p.style.left=cx+'px';p.style.top=cy+'px';
+    const a=Math.random()*Math.PI*2,d=120+Math.random()*220;
+    p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d-80+'px');
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1500);
+  }
+  this.textContent='Thank you ♡';
+  document.getElementById('thanks').style.display='block';
+};
+</script>
+</body>
+</html>
